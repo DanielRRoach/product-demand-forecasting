@@ -2,6 +2,8 @@
 
 For this Humber College team project, we examined how historical manufacturing demand could support inventory planning. I wanted to see where demand was concentrated and how closely a simple forecasting model could follow actual monthly demand for one product.
 
+The December 2018 baseline scored **12.82% MAPE** on 2019 demand, compared with **21.40%** for Simple Exponential Smoothing. Both forecasts were built using data available by the end of 2018.
+
 ## My contribution
 
 I led the analysis. I cleaned the data, explored demand across products and warehouses, fitted and evaluated the forecasting model, and wrote most of the report.
@@ -14,23 +16,16 @@ I compared recorded demand across four warehouses and reviewed demand by product
 
 ## Forecasting monthly demand
 
-I aggregated demand for Product_1359 by month and fitted a Simple Exponential Smoothing model on January 2015 through December 2018. I compared its forecasts with actual demand over the 12 months of 2019. The model estimates a demand level, so its forecast stays flat while actual demand varies from month to month.
+I selected the category with the highest total demand from 2015 through 2018, then chose the highest-demand product within that category. This selected Product_1359. I fitted Simple Exponential Smoothing on the 48 monthly totals from that period. As a baseline, I carried the December 2018 demand value forward for all 12 months of 2019. Both forecasts used the same cutoff and were scored against the same 2019 actuals.
 
-The notebook selected the product using 2019 demand. As a result, this is a retrospective example for one product. A prospective evaluation would select the product using only information available before 2019.
+| Forecast | MAE (units) | RMSE (units) | MAPE |
+|---|---:|---:|---:|
+| December 2018 baseline | 796,666.67 | 1,099,605.99 | 12.82% |
+| Simple Exponential Smoothing | 1,256,039.86 | 1,570,238.22 | 21.40% |
 
-![Actual monthly demand and Simple Exponential Smoothing forecast for Product_1359 in 2019](forecast-validation-2019.png)
+For this product and period, the baseline had lower error on all three measures. Its mean absolute error was 36.6% lower. Both methods produced a flat forecast, so neither could anticipate changes from one month to the next. I would use the baseline as the benchmark before replacing it with a more complex model for inventory planning. This comparison covers one product and one year.
 
-## Forecast results
-
-The rerun produced the following errors across the 12 months of 2019.
-
-| Metric | Result |
-|---|---:|
-| Mean absolute error (MAE) | 1,256,039.86 units |
-| Root mean squared error (RMSE) | 1,570,238.22 units |
-| Mean absolute percentage error (MAPE) | 21.40% |
-
-The chart and metrics are from the same run. The submitted report and the previously saved notebook show slightly different scores.
+![Actual monthly demand and two fixed-origin forecasts for Product_1359 in 2019](forecast-validation-2019.png)
 
 ## Reproducing the analysis
 
